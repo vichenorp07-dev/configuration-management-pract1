@@ -1,0 +1,14 @@
+# in-memory changes only
+ls /
+cd /a
+ls
+who
+uname -a
+rm f
+ls
+rm missing
+cd /
+rm a
+rm -r a
+ls
+unknown

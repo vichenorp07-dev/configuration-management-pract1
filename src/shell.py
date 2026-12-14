@@ -74,7 +74,31 @@ class Shell:
         name, *args = parts
         if name in ('exit', 'who', 'vfs-init'):
             return self.no_args(name, args)
-        handlers = {'ls': self.ls, 'cd': self.cd, 'uname': self.uname}
+        handlers = {'ls': self.ls, 'cd': self.cd, 'uname': self.uname,
+                    'rm': self.rm}
         if name not in handlers:
             raise ValueError('unknown command: ' + name)
         return handlers[name](args)
+
+    def rm(self, args):
+        """Remove files or recursively remove directories in memory."""
+        recursive = bool(args and args[0] == '-r')
+        targets = args[1:] if recursive else args
+        if not targets or any(name.startswith('-') for name in targets):
+            raise ValueError('usage: rm [-r] path ...')
+        for name in targets:
+            path = normalize(name, self.cwd)
+            self.remove(path, recursive)
+        return ''
+
+    def remove(self, path, recursive):
+        """Remove a validated target and its descendants."""
+        if path not in self.files:
+            raise ValueError('not found: ' + path)
+        if path == '/' or self.cwd == path or self.cwd.startswith(path + '/'):
+            raise ValueError('cannot remove current directory or ancestor')
+        if self.files[path] is None and not recursive:
+            raise ValueError('directory requires -r')
+        for name in list(self.files):
+            if name == path or name.startswith(path + '/'):
+                del self.files[name]

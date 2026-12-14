@@ -31,6 +31,15 @@ class ShellTest(unittest.TestCase):
         self.shell.execute('vfs-init')
         self.assertEqual(load(self.path), {'/': None})
 
+    def test_rm(self):
+        self.shell.execute('rm /a/f')
+        self.assertEqual(self.shell.execute('ls /a'), '')
+        with self.assertRaises(ValueError):
+            self.shell.execute('rm /a')
+        self.shell.execute('rm -r /a')
+        self.assertEqual(self.shell.execute('ls'), '')
+        self.assertEqual(self.path.read_text(), self.original)
+
     def test_script(self):
         path = self.path.with_suffix('.txt')
         path.write_text('# comment\nls # comment\n\nexit\n')
