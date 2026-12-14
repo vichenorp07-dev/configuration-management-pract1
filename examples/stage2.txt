@@ -1,0 +1,4 @@
+# startup
+ls /
+cd a
+unknown

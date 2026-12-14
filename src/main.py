@@ -1,6 +1,7 @@
 """Tkinter REPL."""
 import tkinter as tk
 from src.shell import Shell
+from src.config import settings, startup
 
 
 def launch(shell, title='VFS', startup=()):
@@ -41,5 +42,17 @@ def launch(shell, title='VFS', startup=()):
     root.mainloop()
 
 
+def main():
+    """Load configuration and start GUI."""
+    args = settings()
+    print(f'vfs={args.vfs}')
+    print(f'script={args.script}')
+    try:
+        lines = startup(args.script)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f'Startup error: {exc}') from exc
+    launch(Shell(), args.vfs.name, lines)
+
+
 if __name__ == '__main__':
-    launch(Shell())
+    main()
