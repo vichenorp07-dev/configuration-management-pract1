@@ -23,7 +23,8 @@ def load(path):
         result[name] = None if value is None else base64.b64decode(
             value, validate=True)
     for name in result:
-        if name != '/' and result.get(posixpath.dirname(name), False) is not None:
+        parent = posixpath.dirname(name)
+        if name != '/' and result.get(parent, False) is not None:
             raise ValueError('missing parent directory: ' + name)
     return result
 
