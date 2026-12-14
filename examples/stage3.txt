@@ -1,0 +1,6 @@
+# reset temporary filesystem
+ls /
+cd a
+unknown
+vfs-init
+ls /

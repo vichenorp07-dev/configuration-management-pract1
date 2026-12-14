@@ -49,9 +49,10 @@ def main():
     print(f'script={args.script}')
     try:
         lines = startup(args.script)
+        shell = Shell(args.vfs)
     except (OSError, ValueError) as exc:
         raise SystemExit(f'Startup error: {exc}') from exc
-    launch(Shell(), args.vfs.name, lines)
+    launch(shell, args.vfs.name, lines)
 
 
 if __name__ == '__main__':
