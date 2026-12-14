@@ -1,0 +1,9 @@
+ls /
+cd /a
+ls
+who
+uname
+uname -a
+uname -z
+cd missing
+ls /missing
